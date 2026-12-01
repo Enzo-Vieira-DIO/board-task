@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.25.xsd">
+
+    <changeSet id="004-insert-default-columns" author="dio">
+        <sql>
+            INSERT INTO board_column (name, kind, order_position, board_id)
+            SELECT 'Iniciado', 'INITIAL', 0, id FROM board WHERE name = 'Meu Board';
+        </sql>
+        <sql>
+            INSERT INTO board_column (name, kind, order_position, board_id)
+            SELECT 'Em Execução', 'IN_PROGRESS', 1, id FROM board WHERE name = 'Meu Board';
+        </sql>
+        <sql>
+            INSERT INTO board_column (name, kind, order_position, board_id)
+            SELECT 'Concluído', 'FINAL', 2, id FROM board WHERE name = 'Meu Board';
+        </sql>
+        <sql>
+            INSERT INTO board_column (name, kind, order_position, board_id)
+            SELECT 'Cancelado', 'CANCELLED', 3, id FROM board WHERE name = 'Meu Board';
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>
